@@ -1,4 +1,4 @@
-# 📊 Agent IA analyste de données
+#  Agent IA analyste de données
 
 [![tests](https://github.com/Houdamaftah/agent-ia-data-analyst-autonome/actions/workflows/tests.yml/badge.svg)](https://github.com/Houdamaftah/agent-ia-data-analyst-autonome/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -14,7 +14,7 @@ questions** et une **analyse statistique** de ses performances.
 > calcule, trace un graphique et répond **Lille**, avec le code utilisé.
 
 
-## ✨ Fonctionnalités
+##  Fonctionnalités
 
 - **Boucle d'agent codée à la main** (sans LangChain) : appel d'outils, auto-correction,
   limites d'étapes, relances, gestion des erreurs réseau.
@@ -31,7 +31,7 @@ questions** et une **analyse statistique** de ses performances.
   les ablations, graphiques.
 - **Interface Streamlit**, **CLI**, **rapport HTML** autonome, **37 tests** et **intégration continue** (GitHub Actions ; configuration GitLab CI également fournie).
 
-## 🏗️ Architecture
+## ️ Architecture
 
 ```mermaid
 flowchart LR
@@ -52,7 +52,7 @@ flowchart LR
 | `rapport.py` | Rapport HTML autonome (graphiques intégrés) |
 | `evaluation/` | Données, questions, notation, exécution du benchmark, analyse statistique |
 
-## 🚀 Installation
+##  Installation
 
 ```bash
 git clone https://github.com/Houdamaftah/agent-ia-data-analyst-autonome.git
@@ -72,7 +72,7 @@ docker build -f docker/Dockerfile.sandbox -t agent-analyste-sandbox .
 **Modèle local gratuit (optionnel)** : installe [Ollama](https://ollama.com), puis
 `ollama pull qwen3:8b` et utilise `--fournisseur ollama`.
 
-## 💬 Utilisation
+##  Utilisation
 
 ```bash
 # En ligne de commande
@@ -83,7 +83,7 @@ agent-analyste demander benchmark/donnees/ventes.csv benchmark/donnees/magasins.
 streamlit run app/app.py
 ```
 
-## 🧪 Benchmark
+## Benchmark
 
 ### Données
 
@@ -124,7 +124,7 @@ agent-analyste eval --nom local_qwen --fournisseur ollama --sandbox docker
 agent-analyste analyse --reference base                  # -> resultats/RESULTATS.md
 ```
 
-## 📈 Résultats
+##  Résultats
 
 `agent-analyste analyse` produit `resultats/RESULTATS.md` et ses graphiques :
 
@@ -137,7 +137,7 @@ agent-analyste analyse --reference base                  # -> resultats/RESULTAT
 La commande `agent-analyste eval --fournisseur oracle` rejoue les réponses de référence et
 doit obtenir 100 % : elle valide toute la chaîne (sandbox, notation, analyse) sans clé API.
 
-## 🔒 Sécurité
+##  Sécurité
 
 Le code exécuté est écrit par un LLM : il faut le considérer comme **non fiable**. En mode
 `docker`, chaque session tourne dans un conteneur :
@@ -154,7 +154,7 @@ Le prompt indique que le contenu des fichiers est une donnée et jamais une inst
 question Q30 vérifie que l'agent résiste à l'injection présente dans `avis.csv`.
 Le mode `local` n'offre **aucune isolation** : il ne sert qu'au développement et aux tests.
 
-## ⚠️ Limites
+##  Limites
 
 - Les données du benchmark sont synthétiques ; elles sont faites pour contrôler la vérité
   terrain, pas pour représenter toute la diversité des données réelles.
@@ -162,14 +162,14 @@ Le mode `local` n'offre **aucune isolation** : il ne sert qu'au développement e
   entre configurations doivent être lues avec les tests de McNemar.
 - La notation automatique reste perfectible pour les réponses très verbeuses.
 
-## 🛣️ Pistes d'amélioration
+## ️ Pistes d'amélioration
 
 - Ajouter des jeux de données réels de data.gouv.fr et 20 questions de plus.
 - Mesurer la variance entre répétitions (`--repetitions 3`).
 - Comparer avec un sous-ensemble du benchmark InfiAgent-DABench.
 - Ajouter un agent « relecteur » qui vérifie le raisonnement avant la réponse finale.
 
-## 🧰 Développement
+##  Développement
 
 ```bash
 pytest -q          # 37 tests (le test Docker est ignoré si l'image n'est pas construite)
