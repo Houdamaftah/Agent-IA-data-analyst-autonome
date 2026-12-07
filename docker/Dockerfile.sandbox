@@ -1,0 +1,20 @@
+# Image de la sandbox : uniquement Python + les bibliothèques d'analyse, aucun outil réseau.
+# Construction (depuis la racine du projet) :
+#   docker build -f docker/Dockerfile.sandbox -t agent-analyste-sandbox .
+FROM python:3.12-slim
+
+RUN pip install --no-cache-dir \
+        "pandas>=2.0" "numpy>=1.24" "scipy>=1.10" "matplotlib>=3.7" "openpyxl>=3.1" \
+    && useradd --uid 1000 --create-home --shell /usr/sbin/nologin agent \
+    && chmod 1777 /tmp
+
+COPY src/agent_analyste/runner.py /app/runner.py
+
+ENV MPLCONFIGDIR=/tmp/mpl \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# Jamais root dans la sandbox.
+USER agent
+WORKDIR /tmp
+CMD ["python", "/app/runner.py"]
