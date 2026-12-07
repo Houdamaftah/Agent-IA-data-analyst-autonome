@@ -1,0 +1,18 @@
+# Secrets
+.env
+
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Sorties générées
+rapport*.html
+
+# Système
+.DS_Store
+Thumbs.db
